@@ -156,13 +156,7 @@ private fun MetadataChip(label: String, value: String) {
 @Preview(showBackground = true)
 @Composable
 fun PostDetailPreview() {
-    val samplePost = Post(
-        userId = 1,
-        id = 2,
-        title = "qui est esse",
-        body = "est rerum tempore vitae sequi sint nihil reprehenderit. " +
-            "dolor beatae ea dolores neque ea illum odio provident.",
-    )
+
 
     TypicodeTheme {
 

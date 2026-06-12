@@ -21,9 +21,10 @@ fun AppNavHost() {
 
         composable(Screen.PostList.route) {
             PostScreen(
-                onPostClick = { id ->
-                    navController.navigate(Screen.PostDetail.createRoute(id))
-                }
+                navController = navController
+//                onPostClick = { id ->
+//                    navController.navigate(Screen.PostDetail.createRoute(id))
+//                }
             )
         }
 
