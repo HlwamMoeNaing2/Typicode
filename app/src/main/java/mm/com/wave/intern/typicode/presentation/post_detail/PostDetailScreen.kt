@@ -33,24 +33,31 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
 import mm.com.wave.intern.typicode.data.model.Post
 import mm.com.wave.intern.typicode.data.utils.LifecycleLogger
 import mm.com.wave.intern.typicode.ui.theme.TypicodeTheme
+import mm.com.wave.intern.typicode.presentation.post_list.PostViewModel
+import mm.com.wave.intern.typicode.presentation.post_detail.PostDetailViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PostDetailScreen(
     postId: Int,
-    post: Post,
-    onBackClick: () -> Unit = {},
+    viewModel: PostDetailViewModel = hiltViewModel(),
     modifier: Modifier = Modifier,
+    onBackClick: () -> Unit = {}
 ) {
+    LifecycleLogger("#PostDetailScreen Arg $postId")
+    Log.d("#E#ETe", "PostDetailScreen:postId $postId ")
 
-    val postDetail by viewModel.posts.collectAsState()
+    val post by viewModel.post.collectAsState()
     val loading by viewModel.loading.collectAsState()
 
     LaunchedEffect(postId) {
-        detailViewModel.getPostDetail()
+        viewModel.getPostDetail(postId)
     }
 
 
@@ -60,13 +67,85 @@ fun PostDetailScreen(
             Text("Loading...")
         }
     }else{
-        Log.d("PostDetailScreen", "PostDetailScreen: ${postDetail.id}")
+        Log.d("PostDetailScreen", "PostDetailScreen: ${postId}")
+
+
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = "Post Detail",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back",
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                ),
+            )
+        },
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MetadataChip(label = "Post", value = "#${post?.id}")
+                MetadataChip(label = "User", value = "#${post?.userId}")
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SectionLabel(text = "Title")
+                    Text(
+                        text = post?.title?.replaceFirstChar { it.uppercase() }?: "TITLE",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        lineHeight = 32.sp,
+                    )
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                SectionLabel(text = "Content")
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    tonalElevation = 1.dp,
+                ) {
+                    Text(
+                        text = post?.body?.replaceFirstChar { it.uppercase() } ?: "CONTENT",
+                        modifier = Modifier.padding(20.dp),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 26.sp,
+                    )
+                }
+            }
+        }
+    }
 
     }
 
 
     LifecycleLogger("#PostDetailScreen Arg $postId")
-    Log.d("#E#ETe", "PostDetailScreen:postId $postId ")
+    Log.d("#PostDetailScreen", "PostDetailScreen:postId $postId ")
 
 
 
@@ -195,3 +274,7 @@ fun PostDetailPreview() {
 
     }
 }
+
+
+
+

@@ -35,7 +35,7 @@ fun AppNavHost() {
             })
         ) { backStackEntry ->
 
-            val postId = backStackEntry.arguments?.getInt("postId") ?: 0
+            val postId = backStackEntry.arguments?.getInt("postId") ?: 1
 
             val samplePost = Post(
                 userId = 1,
@@ -45,7 +45,10 @@ fun AppNavHost() {
                         "dolor beatae ea dolores neque ea illum odio provident.",
             )
 
-           PostDetailScreen(postId = postId, post = samplePost)
+           PostDetailScreen(postId = postId,
+               onBackClick = {
+                   navController.popBackStack()
+               })
         }
     }
 }
