@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import mm.com.wave.intern.typicode.data.utils.LifecycleLogger
@@ -22,7 +23,7 @@ import mm.com.wave.intern.typicode.presentation.post_list.PostViewModel
 import mm.com.wave.intern.typicode.presentation.widgets.PostCard
 
 @Composable
-fun PostScreen(viewModel: PostViewModel = viewModel(),navController: NavController) {
+fun PostScreen(viewModel: PostViewModel = hiltViewModel(),navController: NavController) {
     //,onPostClick:(Int)-> Unit
     LifecycleLogger("#PostScreen")
 

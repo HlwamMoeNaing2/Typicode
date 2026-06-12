@@ -12,12 +12,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import dagger.hilt.android.AndroidEntryPoint
 import mm.com.wave.intern.typicode.data.model.Post
 import mm.com.wave.intern.typicode.navigation.AppNavHost
 import mm.com.wave.intern.typicode.presentation.post_detail.PostDetailScreen
 import mm.com.wave.intern.typicode.presentation.post_list.PostScreen
 import mm.com.wave.intern.typicode.ui.theme.TypicodeTheme
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

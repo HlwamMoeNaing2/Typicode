@@ -1,6 +1,12 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+
+    // For dependency injection (Dagger Hilt)
+    alias(libs.plugins.google.dagger.hilt.android)
+
+    // For KSP — code generation (Room, Moshi, Hilt)
+    alias(libs.plugins.google.devtools.ksp)
 }
 
 android {
@@ -81,5 +87,11 @@ dependencies {
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("androidx.navigation:navigation-compose:2.8.0")
+
+
+    // For dependency injection (Dagger Hilt)
+    implementation(libs.hilt.android)
+    implementation(libs.hilt.navigation.compose)
+    "ksp"(libs.hilt.android.compiler)
 
 }

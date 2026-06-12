@@ -7,6 +7,7 @@ import mm.com.wave.intern.typicode.data.service.ApiService
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 
+/*
 object ApiClient {
     private const val BASE_URL = "https://jsonplaceholder.typicode.com/"
     private val moshi: Moshi = Moshi.Builder()
@@ -20,3 +21,4 @@ object ApiClient {
 
     val apiService: ApiService = retrofit.create(ApiService::class.java)
 }
+ */
