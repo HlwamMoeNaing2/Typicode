@@ -6,4 +6,5 @@ interface PostRepository {
     suspend fun fetchPosts(): List<Post>
 
     //TODO
+    suspend fun fetchPostById(id: Int): Post
 }

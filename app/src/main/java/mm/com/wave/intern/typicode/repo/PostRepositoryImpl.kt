@@ -12,4 +12,8 @@ class PostRepositoryImpl @Inject constructor(
     }
 
     //TODO
+
+    override suspend fun fetchPostById(id: Int): Post {
+        return apiService.getPostById(id)
+    }
 }

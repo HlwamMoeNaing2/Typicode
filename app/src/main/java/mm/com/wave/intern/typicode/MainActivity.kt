@@ -13,10 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import dagger.hilt.android.AndroidEntryPoint
-import mm.com.wave.intern.typicode.data.model.Post
 import mm.com.wave.intern.typicode.navigation.AppNavHost
-import mm.com.wave.intern.typicode.presentation.post_detail.PostDetailScreen
-import mm.com.wave.intern.typicode.presentation.post_list.PostScreen
 import mm.com.wave.intern.typicode.ui.theme.TypicodeTheme
 
 @AndroidEntryPoint
@@ -26,7 +23,6 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TypicodeTheme {
-
                 AppNavHost()
 
             }
@@ -34,11 +30,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-val testPost = Post(1,2,"Title","Body" )
-
-
 @Composable
-fun FirstScreen(modifier: Modifier = Modifier) {
+fun FirstScreen() {
 Column(
     modifier = Modifier.fillMaxSize(),
     verticalArrangement = Arrangement.Center,
@@ -60,7 +53,7 @@ Column(
 @Composable
 fun GreetingPreview() {
     TypicodeTheme {
-        FirstScreen(modifier = Modifier)
+        FirstScreen()
     }
 }
 

@@ -1,4 +1,36 @@
 package mm.com.wave.intern.typicode.presentation.post_detail
 
-class PostDetailViewModel {
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import mm.com.wave.intern.typicode.data.model.Post
+import mm.com.wave.intern.typicode.repo.PostRepositoryImpl
+import javax.inject.Inject
+
+@HiltViewModel
+class PostDetailViewModel @Inject constructor(
+    private val repository: PostRepositoryImpl
+): ViewModel() {
+    private val _post = MutableStateFlow<Post?>(null)
+    val post: StateFlow<Post?> = _post
+
+    private val _loading = MutableStateFlow(false)
+    val loading: StateFlow<Boolean> = _loading
+
+    fun getPostDetail(postId: Int) {
+        viewModelScope.launch {
+            _loading.value = true
+            try {
+                _post.value = repository.fetchPostById(postId)
+            } catch (e: Exception) {
+                _post.value =null
+                e.printStackTrace()
+            } finally {
+                _loading.value = false
+            }
+        }
+    }
 }

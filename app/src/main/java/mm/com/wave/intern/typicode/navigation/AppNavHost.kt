@@ -6,7 +6,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import mm.com.wave.intern.typicode.data.model.Post
 import mm.com.wave.intern.typicode.presentation.post_detail.PostDetailScreen
 import mm.com.wave.intern.typicode.presentation.post_list.PostScreen
 
@@ -22,9 +21,6 @@ fun AppNavHost() {
         composable(Screen.PostList.route) {
             PostScreen(
                 navController = navController
-//                onPostClick = { id ->
-//                    navController.navigate(Screen.PostDetail.createRoute(id))
-//                }
             )
         }
 
@@ -37,15 +33,10 @@ fun AppNavHost() {
 
             val postId = backStackEntry.arguments?.getInt("postId") ?: 0
 
-            val samplePost = Post(
-                userId = 1,
-                id = 2,
-                title = "qui est esse",
-                body = "est rerum tempore vitae sequi sint nihil reprehenderit. " +
-                        "dolor beatae ea dolores neque ea illum odio provident.",
+            PostDetailScreen(
+                postId = postId,
+                onBackClick = { navController.popBackStack() }
             )
-
-           PostDetailScreen(postId = postId, post = samplePost)
         }
     }
 }

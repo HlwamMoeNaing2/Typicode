@@ -19,8 +19,6 @@ class PostViewModel @Inject constructor(
     private val _posts = MutableStateFlow<List<Post>>(emptyList())
     val posts: StateFlow<List<Post>> = _posts
 
-
-
     //TODO
     private val _post = MutableStateFlow<Post?>(null)
     val post: StateFlow<Post?> = _post
